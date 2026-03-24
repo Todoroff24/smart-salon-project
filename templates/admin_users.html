@@ -1,0 +1,58 @@
+{% extends "admin_base.html" %}
+
+{% block content_admin %}
+
+<h2>Потребители</h2>
+
+<table class="table table-striped">
+
+<tr>
+<th>Име</th>
+<th>Email</th>
+<th>Role</th>
+<th>Действие</th>
+</tr>
+
+{% for u in users %}
+
+<tr>
+
+<td>{{u.name}}</td>
+<td>{{u.email}}</td>
+<td>{{u.role}}</td>
+
+<td>
+
+<a href="/admin/change_role/{{loop.index0}}/employee" class="btn btn-sm btn-primary">
+Employee
+</a>
+
+<a href="/admin/change_role/{{loop.index0}}/manager" class="btn btn-sm btn-warning">
+Manager
+</a>
+
+<a href="/admin/change_role/{{loop.index0}}/admin" class="btn btn-sm btn-danger">
+Admin
+</a>
+
+{% if u.email not in employee_emails %}
+
+<a href="/admin/add_employee/{{loop.index0}}" class="btn btn-sm btn-success">
+➕ Служител
+</a>
+
+{% else %}
+
+<span class="badge bg-secondary">Вече служител</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

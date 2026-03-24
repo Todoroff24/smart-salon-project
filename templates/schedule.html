@@ -1,0 +1,315 @@
+{% extends "admin_base.html" %}
+
+{% block content_admin %}
+
+<h2 class="mb-4">Графици</h2>
+
+
+<!-- GENERATE SCHEDULE -->
+
+<div class="admin-section mb-4">
+
+<h5 class="section-title">Генерирай месечен график</h5>
+
+<form method="post" action="/generate">
+
+<div class="row g-3 align-items-end">
+
+<div class="col-md-4">
+
+<label>Месец</label>
+
+<select name="month" class="form-control">
+
+<option value="1">Януари</option>
+<option value="2">Февруари</option>
+<option value="3">Март</option>
+<option value="4">Април</option>
+<option value="5">Май</option>
+<option value="6">Юни</option>
+<option value="7">Юли</option>
+<option value="8">Август</option>
+<option value="9">Септември</option>
+<option value="10">Октомври</option>
+<option value="11">Ноември</option>
+<option value="12">Декември</option>
+
+</select>
+
+</div>
+
+<div class="col-md-4">
+
+<label>Година</label>
+
+<input type="number" name="year" class="form-control" value="2026">
+
+</div>
+
+<div class="col-md-4">
+
+<button class="btn btn-primary w-100">
+
+Генерирай график
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+
+<hr class="section-divider">
+
+
+<!-- ADD EMPLOYEE -->
+
+<div class="admin-section mb-4">
+
+<h5 class="section-title">Добави служител</h5>
+
+<form method="post" action="/add_employee">
+
+<div class="row g-3 align-items-end">
+
+
+<div class="col-md-6">
+
+<label>Избери потребител</label>
+
+<select name="user_email" class="form-control">
+
+{% for u in users %}
+
+<option value="{{u.email}}">
+
+{{u.name}} ({{u.email}})
+
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+
+<div class="col-md-4">
+
+<label>Длъжност</label>
+
+<input
+type="text"
+name="role"
+class="form-control"
+placeholder="Фризьор / Барбър"
+required
+>
+
+</div>
+
+
+<div class="col-md-2">
+
+<button class="btn btn-success w-100">
+
+Добави
+
+</button>
+
+</div>
+
+
+</div>
+
+</form>
+
+</div>
+
+
+<hr class="section-divider">
+
+
+<!-- EMPLOYEE TABLE -->
+
+<div class="admin-section">
+
+<h5 class="section-title">Служители</h5>
+
+<table class="table table-hover align-middle">
+
+<thead>
+
+<tr>
+
+<th>Име</th>
+<th>Email</th>
+<th>Длъжност</th>
+<th>Статус</th>
+<th>Промени статус</th>
+<th></th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for e in employees %}
+
+<tr>
+
+<td>{{e.name}}</td>
+
+<td>{{e.user_email}}</td>
+
+<td>{{e.role}}</td>
+
+<td>
+
+<span class="badge bg-success">
+
+{{e.status}}
+
+</span>
+
+</td>
+
+
+<td class="status-buttons">
+
+<a
+class="btn btn-success btn-sm"
+href="/set_employee_status/{{loop.index0}}/active"
+>
+
+В график
+
+</a>
+
+
+<a
+class="btn btn-danger btn-sm"
+href="/set_employee_status/{{loop.index0}}/inactive"
+>
+
+Извън график
+
+</a>
+
+
+<a
+class="btn btn-warning btn-sm"
+href="/set_employee_status/{{loop.index0}}/sick"
+>
+
+Болничен
+
+</a>
+
+
+<a
+class="btn btn-info btn-sm"
+href="/set_employee_status/{{loop.index0}}/maternity"
+>
+
+Майчинство
+
+</a>
+
+</td>
+
+
+<td>
+
+<a
+href="/delete_employee/{{loop.index0}}"
+class="btn btn-danger btn-sm"
+>
+
+Изтрий
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+
+<style>
+
+.admin-section{
+
+background:white;
+padding:24px;
+border-radius:10px;
+box-shadow:0 6px 20px rgba(0,0,0,0.06);
+
+}
+
+.section-divider{
+
+margin:35px 0;
+border-top:1px solid #e5e7eb;
+
+}
+
+.section-title{
+
+font-weight:600;
+margin-bottom:18px;
+
+}
+
+.form-control{
+
+border-radius:8px;
+padding:10px;
+border:1px solid #e5e7eb;
+
+}
+
+.form-control:focus{
+
+border-color:#c79a5f;
+box-shadow:0 0 0 2px rgba(199,154,95,0.2);
+
+}
+
+.btn-primary{
+
+background:#c79a5f;
+border:none;
+
+}
+
+.btn-primary:hover{
+
+background:#b6864e;
+
+}
+
+.status-buttons{
+
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+
+}
+
+</style>
+
+{% endblock %}

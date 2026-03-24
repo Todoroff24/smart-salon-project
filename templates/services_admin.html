@@ -1,0 +1,357 @@
+{% extends "admin_base.html" %}
+
+{% block content_admin %}
+
+<h2 class="mb-4">
+<i class="bi bi-scissors"></i>
+Управление на услуги
+</h2>
+
+
+<!-- ADD SERVICE -->
+
+<div class="admin-section mb-4">
+
+<form method="post" action="/admin/services/add">
+
+<div class="row g-3 align-items-end">
+
+<div class="col-md-3">
+
+<label>Услуга</label>
+
+<input
+type="text"
+name="name"
+class="form-control"
+placeholder="Подстригване"
+required
+>
+
+</div>
+
+
+<div class="col-md-2">
+
+<label>Цена (€)</label>
+
+<input
+type="number"
+name="price"
+class="form-control"
+placeholder="25"
+required
+>
+
+</div>
+
+
+<div class="col-md-2">
+
+<label>Време (мин)</label>
+
+<input
+type="number"
+name="duration"
+class="form-control"
+placeholder="30"
+required
+>
+
+</div>
+
+
+<div class="col-md-3">
+
+<label>Служители</label>
+
+<select name="employees" class="form-control" multiple>
+
+{% for e in employees %}
+
+<option value="{{e.name}}">
+{{e.name}}
+</option>
+
+{% endfor %}
+
+</select>
+
+</div>
+
+
+<div class="col-md-2">
+
+<button class="btn btn-success w-100">
+Добави
+</button>
+
+</div>
+
+
+</div>
+
+</form>
+
+</div>
+
+
+<!-- SERVICES TABLE -->
+
+<div class="admin-section">
+
+<table class="table table-hover align-middle">
+
+<thead>
+
+<tr>
+
+<th>Услуга</th>
+<th>Цена</th>
+<th>Време</th>
+<th>Служители</th>
+<th></th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+{% for s in services %}
+
+<tr>
+
+<td>{{s.name}}</td>
+
+<td>{{s.price}} €</td>
+
+<td>{{s.duration}} мин</td>
+
+<td>
+
+{% if s.employees %}
+{{ s.employees | join(", ") }}
+{% endif %}
+
+</td>
+
+
+<td class="text-end">
+
+<button
+class="btn btn-outline-warning btn-sm edit-service-btn"
+data-id="{{loop.index0}}"
+data-name="{{s.name}}"
+data-price="{{s.price}}"
+data-duration="{{s.duration}}"
+data-bs-toggle="modal"
+data-bs-target="#editServiceModal"
+>
+
+Редакция
+
+</button>
+
+
+<a
+href="/admin/services/delete/{{loop.index0}}"
+class="btn btn-outline-danger btn-sm"
+>
+
+Изтрий
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+
+<!-- EDIT MODAL -->
+
+<div class="modal fade" id="editServiceModal" tabindex="-1">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<form method="post" id="editServiceForm">
+
+<div class="modal-header">
+
+<h5 class="modal-title">Редакция на услуга</h5>
+
+<button
+type="button"
+class="btn-close"
+data-bs-dismiss="modal"
+></button>
+
+</div>
+
+
+<div class="modal-body">
+
+
+<div class="mb-3">
+
+<label>Име</label>
+
+<input
+type="text"
+name="name"
+id="editServiceName"
+class="form-control"
+required
+>
+
+</div>
+
+
+<div class="mb-3">
+
+<label>Цена (€)</label>
+
+<input
+type="number"
+name="price"
+id="editServicePrice"
+class="form-control"
+required
+>
+
+</div>
+
+
+<div class="mb-3">
+
+<label>Време (мин)</label>
+
+<input
+type="number"
+name="duration"
+id="editServiceDuration"
+class="form-control"
+required
+>
+
+</div>
+
+
+</div>
+
+
+<div class="modal-footer">
+
+<button
+type="button"
+class="btn btn-secondary"
+data-bs-dismiss="modal"
+>
+
+Отказ
+
+</button>
+
+
+<button class="btn btn-primary">
+
+Запази
+
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<style>
+
+.admin-section{
+
+background:white;
+padding:24px;
+border-radius:10px;
+box-shadow:0 6px 20px rgba(0,0,0,0.06);
+
+}
+
+
+.form-control{
+
+border-radius:8px;
+padding:10px;
+border:1px solid #e5e7eb;
+
+}
+
+
+.form-control:focus{
+
+border-color:#c79a5f;
+box-shadow:0 0 0 2px rgba(199,154,95,0.2);
+
+}
+
+
+.btn-primary{
+
+background:#c79a5f;
+border:none;
+
+}
+
+.btn-primary:hover{
+
+background:#b6864e;
+
+}
+
+</style>
+
+
+
+<script>
+
+document.querySelectorAll(".edit-service-btn").forEach(btn => {
+
+btn.addEventListener("click", () => {
+
+const id = btn.dataset.id
+const name = btn.dataset.name
+const price = btn.dataset.price
+const duration = btn.dataset.duration
+
+document.getElementById("editServiceName").value = name
+document.getElementById("editServicePrice").value = price
+document.getElementById("editServiceDuration").value = duration
+
+document.getElementById("editServiceForm").action =
+"/admin/services/edit/" + id
+
+})
+
+})
+
+</script>
+
+
+{% endblock %}

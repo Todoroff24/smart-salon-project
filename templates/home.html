@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- HERO START -->
+
+<div class="container-fluid p-0 hero-header bg-light mb-5">
+
+<div class="container p-0">
+
+<div class="row g-0 align-items-center">
+
+<div class="col-lg-6 hero-header-text py-5">
+
+<div class="py-5 px-3 ps-lg-0">
+
+<h1 class="font-dancing-script text-primary animated slideInLeft">
+Welcome
+</h1>
+
+<h1 class="display-1 mb-4 animated slideInLeft">
+VAS Creative Salon
+</h1>
+
+<p class="mb-4">
+Модерен фризьорски салон – професионална грижа за вашата визия.
+</p>
+
+<a href="/book" class="btn btn-primary py-3 px-5">
+Запази час
+</a>
+
+</div>
+
+</div>
+
+
+<div class="col-lg-6">
+
+<div class="owl-carousel header-carousel animated fadeIn">
+
+<img class="img-fluid" src="/static/img/hero-slider-1.jpg" alt="">
+<img class="img-fluid" src="/static/img/hero-slider-2.jpg" alt="">
+<img class="img-fluid" src="/static/img/hero-slider-3.jpg" alt="">
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- HERO END -->
+
+
+<!-- SERVICES START -->
+
+<div class="container-fluid service py-5">
+
+<div class="container">
+
+<div class="text-center wow fadeIn" data-wow-delay="0.1s">
+
+<h1 class="font-dancing-script text-primary">
+Нашите услуги
+</h1>
+
+<h1 class="mb-5">
+Какво предлагаме
+</h1>
+
+</div>
+
+
+<div class="row g-4 g-md-0 text-center">
+
+{% for s in services %}
+
+<div class="col-md-6 col-lg-4">
+
+<div class="service-item h-100 p-4 border-bottom border-end wow fadeIn">
+
+<img class="img-fluid mb-3"
+src="/static/img/haircut.png"
+alt="service">
+
+<h3 class="mb-3">
+{{ s.name }}
+</h3>
+
+{% if s.description %}
+<p class="mb-3">
+{{ s.description }}
+</p>
+{% endif %}
+
+<h4 class="text-primary">
+{{ s.price }} лв
+</h4>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- SERVICES END -->
+
+
+<!-- GALLERY START -->
+
+<div class="container-fluid py-5">
+
+<div class="container">
+
+<div class="text-center wow fadeIn" data-wow-delay="0.1s">
+
+<h1 class="font-dancing-script text-primary">
+Галерия
+</h1>
+
+<h1 class="mb-5">
+Нашата работа
+</h1>
+
+</div>
+
+
+<div class="row g-3">
+
+<div class="col-md-3 col-6">
+<img class="img-fluid rounded" src="/static/img/gallery-1.jpg" alt="">
+</div>
+
+<div class="col-md-3 col-6">
+<img class="img-fluid rounded" src="/static/img/gallery-2.jpg" alt="">
+</div>
+
+<div class="col-md-3 col-6">
+<img class="img-fluid rounded" src="/static/img/gallery-3.jpg" alt="">
+</div>
+
+<div class="col-md-3 col-6">
+<img class="img-fluid rounded" src="/static/img/gallery-4.jpg" alt="">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- GALLERY END -->
+
+
+{% endblock %}

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<style>
+
+@page{
+size:A4 landscape;
+margin:12mm;
+}
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+font-size:12px;
+color:#222;
+}
+
+.top-line{
+border-top:3px solid black;
+margin-bottom:20px;
+}
+
+/* HEADER */
+
+.header-company{
+text-align:center;
+font-size:18px;
+font-weight:bold;
+letter-spacing:1px;
+}
+
+.header-title{
+text-align:center;
+font-size:14px;
+margin-top:5px;
+}
+
+.header-month{
+text-align:center;
+font-size:13px;
+color:#555;
+margin-bottom:15px;
+}
+
+/* INFO ROW */
+
+.header-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+/* LEGEND */
+
+.legend{
+margin:15px 0 10px 0;
+font-size:12px;
+}
+
+/* TABLE */
+
+.schedule{
+border-collapse:collapse;
+width:100%;
+border:2px solid black;
+}
+
+.schedule th{
+background:#f2f2f2;
+font-weight:600;
+border:3px solid #999;
+padding:6px;
+}
+
+.schedule td{
+border:1px solid #999;
+padding:7px 5px;
+text-align:center;
+}
+
+.col-number{width:40px;}
+.col-name{width:160px;}
+.col-role{width:120px;}
+
+.day-number{
+width:23px;
+font-size:12px;
+}
+
+.day-name{
+writing-mode:vertical-rl;
+transform:rotate(180deg);
+height:65px;
+font-size:12px;
+}
+
+.weekend{
+color:red;
+font-weight:bold;
+}
+
+/* SHIFTS */
+
+.shift-c1{
+background:#e9f4ff;
+}
+
+.shift-c2{
+background:#fff2e6;
+}
+
+.rest{
+background:#ffecec;
+color:red;
+font-weight:bold;
+}
+
+/* HOURS */
+
+.hours{
+text-align:center;
+margin-top:12px;
+font-size:13px;
+}
+
+/* CHANGE TABLE */
+
+.change-table{
+width:100%;
+border-collapse:collapse;
+border:2px solid black;
+margin-top:15px;
+}
+
+.change-table th{
+background:#f2f2f2;
+border:1px solid #999;
+padding:5px;
+}
+
+.change-table td{
+border:1px solid #999;
+padding:6px;
+}
+
+/* SIGNATURES */
+
+.signatures{
+display:flex;
+justify-content:space-between;
+margin-top:35px;
+}
+
+.signature-line{
+border-top:1px solid black;
+width:220px;
+margin-top:15px;
+}
+
+/* NOTE */
+
+.note{
+margin-top:18px;
+font-size:11px;
+color:#333;
+}
+
+/* PRINT BUTTON */
+
+.print-btn{
+margin-bottom:15px;
+padding:8px 18px;
+font-size:14px;
+cursor:pointer;
+}
+
+@media print{
+button{
+display:none;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div style="text-align:right">
+<button class="print-btn" onclick="window.print()">Печат</button>
+</div>
+
+<div class="top-line"></div>
+
+<div class="header-company">
+ВАС КРИЙЕТИВ ЕООД
+</div>
+
+<div class="header-title">
+ГРАФИК ЗА РАЗПРЕДЕЛЕНИЕ НА СМЕНИТЕ / РАБОТНОТО ВРЕМЕ
+</div>
+
+<div class="header-month">
+ЗА МЕСЕЦ {{month}} {{year}}
+</div>
+
+<div class="header-row">
+
+<div>
+Обект: ____________________________
+</div>
+
+<div>
+Съставил: ____________________
+</div>
+
+</div>
+
+<div class="legend">
+
+С1 = 09:00 – 13:00 &nbsp;&nbsp;
+С2 = 13:00 – 17:00 &nbsp;&nbsp;
+П = Почивка
+
+</div>
+
+<table class="schedule">
+
+<tr>
+
+<th class="col-number" rowspan="2">№</th>
+<th class="col-name" rowspan="2">Име</th>
+<th class="col-role" rowspan="2">Длъжност</th>
+
+<th colspan="{{days|length}}">
+РАБОТНА СМЯНА ЗА СЪОТВЕТНИТЕ ДНИ НА МЕСЕЦА
+</th>
+
+</tr>
+
+<tr>
+
+{% for d in days %}
+<th class="day-number">{{d}}</th>
+{% endfor %}
+
+</tr>
+
+<tr>
+
+<th></th>
+<th></th>
+<th></th>
+
+{% for n in day_names %}
+
+<th class="day-name {% if n in ['Сб','Нд'] %}weekend{% endif %}">
+{{n}}
+</th>
+
+{% endfor %}
+
+</tr>
+
+{% for emp in employees %}
+
+<tr class="employee-row">
+
+<td>{{loop.index}}</td>
+<td>{{emp.name}}</td>
+<td>{{emp.role}}</td>
+
+{% for s in shifts[loop.index0] %}
+
+<td class="shift-cell
+{% if s=='С1' %}shift-c1{% endif %}
+{% if s=='С2' %}shift-c2{% endif %}
+{% if s=='П' %}rest{% endif %}"
+onclick="changeShift(this)">
+
+{{s}}
+
+</td>
+
+{% endfor %}
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<div class="hours">
+
+<b>Общо часове</b><br>
+
+{% for emp in employees %}
+{{emp.name}} : <span class="total-hours">0</span><br>
+{% endfor %}
+
+</div>
+
+<table class="change-table">
+
+<tr>
+<th colspan="4">
+НАПРАВЕНИ ПРОМЕНИ В ГРАФИКА
+</th>
+</tr>
+
+<tr>
+<th>Дата</th>
+<th>Смяна</th>
+<th>Заменен от</th>
+<th>Подпис</th>
+</tr>
+
+<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>
+
+</table>
+
+<div class="signatures">
+
+<div>
+Служител: {{employees[0].name}}
+<div class="signature-line"></div>
+</div>
+
+<div>
+Служител: {{employees[1].name}}
+<div class="signature-line"></div>
+</div>
+
+</div>
+
+<div style="text-align:center;margin-top:20px;">
+
+Управител
+<div class="signature-line" style="margin:auto;"></div>
+
+</div>
+
+<div class="note">
+
+<b>Забележка:</b>
+Промените в графика се извършват от лицето, което го е изготвило,
+така че да не се допуска работа в две последователни смени.
+
+</div>
+
+<script>
+
+function calculateHours(){
+
+let rows=document.querySelectorAll(".employee-row")
+
+rows.forEach((row,i)=>{
+
+let cells=row.querySelectorAll(".shift-cell")
+
+let hours=0
+
+cells.forEach(c=>{
+
+let v=c.innerText.trim()
+
+if(v==="С1" || v==="С2"){
+hours+=4
+}
+
+})
+
+document.querySelectorAll(".total-hours")[i].innerText=hours
+
+})
+
+}
+
+function changeShift(cell){
+
+let shifts=["С1","С2","П"]
+
+let current=cell.innerText.trim()
+
+let index=shifts.indexOf(current)
+
+index++
+
+if(index>=shifts.length) index=0
+
+cell.innerText=shifts[index]
+
+cell.classList.remove("shift-c1","shift-c2","rest")
+
+if(shifts[index]==="С1") cell.classList.add("shift-c1")
+if(shifts[index]==="С2") cell.classList.add("shift-c2")
+if(shifts[index]==="П") cell.classList.add("rest")
+
+calculateHours()
+
+}
+
+calculateHours()
+
+</script>
+
+</body>
+</html>

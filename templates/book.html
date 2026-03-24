@@ -1,0 +1,555 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container py-5">
+
+<h2 class="text-center mb-5">Запази час</h2>
+
+<div class="booking-steps">
+<div class="step active">1 Услуга</div>
+<div class="step">2 Фризьор</div>
+<div class="step">3 Дата</div>
+<div class="step">4 Час</div>
+</div>
+
+
+<h4 class="section-title">Избери услуга</h4>
+
+<div class="service-grid">
+
+{% for s in services %}
+
+<div class="service-card"
+onclick="selectService('{{s.name}}', this)">
+
+<h5>{{s.name}}</h5>
+
+<div class="service-meta">
+{{s.duration}} мин • {{s.price}} €
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+
+<h4 class="section-title mt-5">Избери фризьор</h4>
+
+<div class="employee-grid">
+
+{% for e in employees %}
+
+<div class="employee-card"
+onclick="selectEmployee('{{e.name}}', this)">
+
+👤 {{e.name}}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+
+<h4 class="section-title mt-5">Избери дата</h4>
+
+<div id="dates" class="date-grid"></div>
+
+
+
+<h4 class="section-title mt-5">Свободни часове</h4>
+
+<div id="slots" class="slots-grid"></div>
+
+
+
+<div class="text-center mt-5">
+
+<button id="bookBtn" class="book-btn" disabled>
+
+Запази час
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- SUCCESS POPUP -->
+
+<div id="successPopup" class="success-popup">
+
+<div class="success-box">
+
+<div class="success-icon">✔</div>
+
+<h3>Часът е записан!</h3>
+
+<p>Вашата резервация беше създадена успешно.</p>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+let selectedService=null
+let selectedEmployee=null
+let selectedDate=null
+let selectedTime=null
+
+
+
+function selectService(name, el){
+
+selectedService=name
+
+document.querySelectorAll(".service-card")
+.forEach(c=>c.classList.remove("active"))
+
+el.classList.add("active")
+
+}
+
+
+
+function selectEmployee(name, el){
+
+selectedEmployee=name
+
+document.querySelectorAll(".employee-card")
+.forEach(c=>c.classList.remove("active"))
+
+el.classList.add("active")
+
+}
+
+
+
+function generateDates(){
+
+let container=document.getElementById("dates")
+
+let today=new Date()
+
+for(let i=0;i<7;i++){
+
+let d=new Date()
+d.setDate(today.getDate()+i)
+
+let dateStr=d.toISOString().split("T")[0]
+
+let btn=document.createElement("div")
+
+btn.className="date-card"
+
+btn.innerText=d.toLocaleDateString("bg-BG",{
+day:"2-digit",
+month:"short"
+})
+
+btn.onclick=function(){
+
+selectedDate=dateStr
+
+document.querySelectorAll(".date-card")
+.forEach(b=>b.classList.remove("active"))
+
+btn.classList.add("active")
+
+loadSlots()
+
+}
+
+container.appendChild(btn)
+
+}
+
+}
+
+
+
+function loadSlots(){
+
+if(!selectedDate || !selectedEmployee) return
+
+fetch("/api/bookings?employee="+encodeURIComponent(selectedEmployee))
+
+.then(r=>r.json())
+
+.then(data=>{
+
+let taken=data
+.filter(e=>e.start.startsWith(selectedDate))
+.map(e=>e.start.substring(11,16))
+
+let container=document.getElementById("slots")
+
+container.innerHTML=""
+
+for(let h=9;h<18;h++){
+
+for(let m of [0,30]){
+
+let time=
+String(h).padStart(2,"0")+":"+
+String(m).padStart(2,"0")
+
+if(!taken.includes(time)){
+
+let btn=document.createElement("div")
+
+btn.className="slot-card"
+
+btn.innerText=time
+
+btn.onclick=function(){
+
+selectedTime=time
+
+document.querySelectorAll(".slot-card")
+.forEach(c=>c.classList.remove("active"))
+
+btn.classList.add("active")
+
+document.getElementById("bookBtn").disabled=false
+
+}
+
+container.appendChild(btn)
+
+}
+
+}
+
+}
+
+})
+
+}
+
+
+
+document.getElementById("bookBtn").onclick=function(){
+
+if(!selectedService || !selectedEmployee || !selectedDate || !selectedTime){
+
+alert("Моля изберете услуга, фризьор, дата и час")
+
+return
+
+}
+
+fetch("/book",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/x-www-form-urlencoded"
+},
+
+body:
+"service="+encodeURIComponent(selectedService)+
+"&employee="+encodeURIComponent(selectedEmployee)+
+"&date="+encodeURIComponent(selectedDate)+
+"&time="+encodeURIComponent(selectedTime)
+
+})
+
+.then(()=>{
+
+document.getElementById("successPopup").classList.add("show")
+
+setTimeout(()=>{
+
+location.href="/profile"
+
+},2000)
+
+})
+
+}
+
+
+
+generateDates()
+
+</script>
+
+
+
+<style>
+
+.booking-steps{
+
+display:flex;
+justify-content:center;
+gap:20px;
+
+margin-bottom:40px;
+
+}
+
+.step{
+
+padding:8px 18px;
+
+border-radius:20px;
+
+background:#eee;
+
+}
+
+.step.active{
+
+background:#c79a5f;
+
+color:white;
+
+}
+
+
+
+.service-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+
+gap:15px;
+
+}
+
+.service-card{
+
+background:white;
+
+padding:20px;
+
+border-radius:10px;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+cursor:pointer;
+
+text-align:center;
+
+}
+
+.service-card.active{
+
+border:2px solid #c79a5f;
+
+}
+
+
+
+.employee-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+
+gap:15px;
+
+}
+
+.employee-card{
+
+background:white;
+
+padding:16px;
+
+border-radius:10px;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+
+cursor:pointer;
+
+text-align:center;
+
+}
+
+.employee-card.active{
+
+border:2px solid #c79a5f;
+
+}
+
+
+
+.date-grid{
+
+display:flex;
+
+flex-wrap:wrap;
+
+gap:10px;
+
+}
+
+.date-card{
+
+padding:10px 16px;
+
+background:#eee;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+.date-card.active{
+
+background:#c79a5f;
+
+color:white;
+
+}
+
+
+
+.slots-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fill,minmax(90px,1fr));
+
+gap:10px;
+
+}
+
+.slot-card{
+
+padding:10px;
+
+text-align:center;
+
+background:#f4f4f4;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+.slot-card.active{
+
+background:#c79a5f;
+
+color:white;
+
+}
+
+
+
+.book-btn{
+
+background:#c79a5f;
+
+border:none;
+
+padding:12px 30px;
+
+color:white;
+
+border-radius:6px;
+
+font-size:16px;
+
+cursor:pointer;
+
+}
+
+
+
+/* SUCCESS POPUP */
+
+.success-popup{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.6);
+
+display:flex;
+
+align-items:center;
+justify-content:center;
+
+opacity:0;
+
+pointer-events:none;
+
+transition:0.3s;
+
+z-index:999;
+
+}
+
+.success-popup.show{
+
+opacity:1;
+
+pointer-events:auto;
+
+}
+
+.success-box{
+
+background:white;
+
+padding:40px;
+
+border-radius:12px;
+
+text-align:center;
+
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+
+animation:popupScale 0.4s ease;
+
+}
+
+.success-icon{
+
+font-size:50px;
+
+color:#c79a5f;
+
+margin-bottom:10px;
+
+}
+
+@keyframes popupScale{
+
+0%{
+transform:scale(0.7);
+opacity:0;
+}
+
+100%{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+</style>
+
+{% endblock %}

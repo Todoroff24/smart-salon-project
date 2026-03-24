@@ -1,0 +1,33 @@
+[
+    {
+        "name": "Подстригване + брада",
+        "price": 40,
+        "duration": 60
+    },
+    {
+        "name": "Подстригване",
+        "price": 25,
+        "duration": 30
+    },
+    {
+        "name": "Брада",
+        "price": 20,
+        "duration": 30
+    },
+    {
+        "name": "Стайлинг",
+        "price": 15,
+        "duration": 20
+    },
+    {
+        "name": "Боядисване",
+        "price": "25.0",
+        "duration": "90"
+    },
+    {
+        "name": "Плитки",
+        "price": 10.0,
+        "duration": 20,
+        "employees": []
+    }
+]

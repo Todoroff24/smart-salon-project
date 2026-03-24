@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid py-5 admin-layout">
+
+<div class="row g-4">
+
+<!-- SIDEBAR -->
+
+<div class="col-lg-2">
+
+<div class="admin-sidebar">
+
+<h5 class="admin-title">VAS Admin</h5>
+
+<a href="/admin" class="{% if request.url.path == '/admin' %}active{% endif %}">
+<i class="bi bi-speedometer2"></i> Dashboard
+</a>
+
+<a href="/admin_calendar" class="{% if request.url.path == '/admin_calendar' %}active{% endif %}">
+<i class="bi bi-calendar-event"></i> Календар
+</a>
+
+<a href="/clients" class="{% if request.url.path == '/clients' %}active{% endif %}">
+<i class="bi bi-people"></i> Клиенти
+</a>
+
+<a href="/schedule" class="{% if request.url.path == '/schedule' %}active{% endif %}">
+<i class="bi bi-scissors"></i> Служители
+</a>
+
+<a href="/finance" class="{% if request.url.path == '/finance' %}active{% endif %}">
+<i class="bi bi-cash-stack"></i> Финанси
+</a>
+
+<a href="/admin/services" class="{% if request.url.path == '/admin/services' %}active{% endif %}">
+<i class="bi bi-grid"></i> Услуги
+</a>
+
+<a href="/admin/users" class="{% if request.url.path == '/admin/users' %}active{% endif %}">
+<i class="bi bi-gear"></i> Потребители
+</a>
+
+<hr>
+
+<a href="/logout">
+<i class="bi bi-box-arrow-right"></i> Logout
+</a>
+
+</div>
+
+</div>
+
+
+<!-- CONTENT -->
+
+<div class="col-lg-10">
+
+<div class="admin-content">
+
+{% block content_admin %}{% endblock %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ICONS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+
+<style>
+
+.admin-layout{
+background:#f6f4f1;
+}
+
+
+/* SIDEBAR */
+
+.admin-sidebar{
+
+background:#1c1c1c;
+
+padding:22px;
+
+border-radius:10px;
+
+display:flex;
+
+flex-direction:column;
+
+gap:8px;
+
+min-height:520px;
+
+box-shadow:0 10px 30px rgba(0,0,0,0.15);
+
+border-left:4px solid #c79a5f;
+
+}
+
+.admin-title{
+
+color:#c79a5f;
+
+font-weight:600;
+
+margin-bottom:20px;
+
+}
+
+
+/* SIDEBAR LINKS */
+
+.admin-sidebar a{
+
+padding:10px 12px;
+
+text-decoration:none;
+
+color:#ddd;
+
+border-radius:6px;
+
+transition:0.25s;
+
+font-size:14px;
+
+display:flex;
+
+align-items:center;
+
+gap:8px;
+
+}
+
+.admin-sidebar a:hover{
+
+background:#c79a5f;
+
+color:white;
+
+transform:translateX(3px);
+
+}
+
+/* ACTIVE */
+
+.admin-sidebar a.active{
+
+background:#c79a5f;
+
+color:white;
+
+font-weight:600;
+
+}
+
+
+/* CONTENT */
+
+.admin-content{
+
+background:white;
+
+padding:28px;
+
+border-radius:10px;
+
+box-shadow:0 8px 25px rgba(0,0,0,0.08);
+
+min-height:520px;
+
+}
+
+
+/* BUTTONS */
+
+.btn-primary{
+
+background:#c79a5f;
+
+border:none;
+
+}
+
+.btn-primary:hover{
+
+background:#b6864e;
+
+}
+
+
+/* CARDS */
+
+.card{
+
+border:none;
+
+border-radius:10px;
+
+box-shadow:0 5px 18px rgba(0,0,0,0.08);
+
+}
+
+</style>
+
+{% endblock %}

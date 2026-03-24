@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+margin-top:40px;
+}
+
+table{
+margin:auto;
+border-collapse:collapse;
+}
+
+td,th{
+padding:6px;
+border:1px solid #ccc;
+}
+
+button{
+padding:6px 12px;
+margin:4px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>VAS CREATIVE SALON</h2>
+<h3>Служители</h3>
+
+<table>
+
+<tr>
+<th>Име</th>
+<th>Длъжност</th>
+<th></th>
+</tr>
+
+{% for emp in employees %}
+
+<tr>
+<td>{{emp.name}}</td>
+<td>{{emp.role}}</td>
+<td>
+<a href="/delete_employee/{{loop.index0}}">
+<button>Изтрий</button>
+</a>
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<form action="/add_employee" method="post">
+
+<input name="name" placeholder="Име">
+<input name="role" placeholder="Длъжност">
+
+<button type="submit">Добави служител</button>
+
+</form>
+
+<br><br>
+
+<h3>Генериране на график</h3>
+
+<form action="/generate" method="get">
+
+<select name="month">
+
+<option value="1">Януари</option>
+<option value="2">Февруари</option>
+<option value="3">Март</option>
+<option value="4">Април</option>
+<option value="5">Май</option>
+<option value="6">Юни</option>
+<option value="7">Юли</option>
+<option value="8">Август</option>
+<option value="9">Септември</option>
+<option value="10">Октомври</option>
+<option value="11">Ноември</option>
+<option value="12">Декември</option>
+
+</select>
+
+<input name="year" value="2026">
+
+<button type="submit">Генерирай график</button>
+
+</form>
+
+</body>
+</html>

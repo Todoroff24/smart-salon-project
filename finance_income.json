@@ -1,0 +1,131 @@
+[
+    {
+        "client": "Admin",
+        "email": "admin@salon.com",
+        "service": "Брада",
+        "employee": "Радослав Младенов",
+        "date": "2026-03-14",
+        "time": "17:00",
+        "amount": 20
+    },
+    {
+        "client": "Admin",
+        "email": "admin@salon.com",
+        "service": "Брада",
+        "employee": "Симона Колева",
+        "date": "2026-03-14",
+        "time": "09:30",
+        "amount": 20
+    },
+    {
+        "client": "Admin",
+        "email": "admin@salon.com",
+        "service": "Стайлинг",
+        "employee": "Симона Колева",
+        "date": "2026-03-14",
+        "time": "10:30",
+        "amount": 15
+    },
+    {
+        "service": "Подстригване + брада",
+        "employee": "Северина Симеонова",
+        "amount": 22.0,
+        "date": "2026-03-14"
+    },
+    {
+        "service": "Стайлинг",
+        "employee": "Северина Симеонова",
+        "amount": 222.0,
+        "date": "2026-03-14"
+    },
+    {
+        "client": "Sevi",
+        "email": "walentintodorow@gmail.com",
+        "service": "Стайлинг",
+        "employee": "Симона Колева",
+        "date": "2026-03-14",
+        "time": "10:00",
+        "amount": 15
+    },
+    {
+        "client": "Admin",
+        "email": "admin@salon.com",
+        "service": "Подстригване",
+        "employee": "Симона Колева",
+        "date": "2026-03-14",
+        "time": "11:00",
+        "amount": 25
+    },
+    {
+        "client": "Admin",
+        "email": "admin@salon.com",
+        "service": "Плитки",
+        "employee": "Симона Колева",
+        "date": "2026-03-14",
+        "time": "11:30",
+        "amount": 10.0
+    },
+    {
+        "client": "Valentin Todorov",
+        "email": "valentintodorov@icloud.com",
+        "service": "Подстригване + брада",
+        "employee": "Симона Колева",
+        "date": "2026-03-15",
+        "time": "09:30",
+        "amount": 40
+    },
+    {
+        "client": "Valentin Todorov",
+        "email": "valentintodorov@icloud.com",
+        "service": "Подстригване",
+        "employee": "Радослав Младенов",
+        "date": "2026-03-18",
+        "time": "17:30",
+        "amount": 25
+    },
+    {
+        "client": "Valentin Todorov",
+        "email": "valentintodorov@icloud.com",
+        "service": "Подстригване",
+        "employee": "Valentin Todorov",
+        "date": "2026-03-17",
+        "time": "10:30",
+        "amount": 25
+    },
+    {
+        "client": "Valentin Todorov",
+        "email": "valentintodorov@icloud.com",
+        "service": "Подстригване",
+        "employee": "Valentin Todorov",
+        "date": "2026-03-15",
+        "time": "09:00",
+        "amount": 25
+    },
+    {
+        "client": "Valentin Todorov",
+        "email": "valentintodorov@icloud.com",
+        "service": "Плитки",
+        "employee": "Valentin Todorov",
+        "date": "2026-03-15",
+        "time": "09:30",
+        "amount": 10.0
+    },
+    {
+        "client": "Todorov",
+        "email": "walentintodorow@gmail.com",
+        "service": "Брада",
+        "employee": "Северина Симеонова",
+        "date": "2026-03-19",
+        "time": "09:00",
+        "amount": 20
+    },
+    {
+        "client": "radko",
+        "email": "radko@abv.bg",
+        "service": "Брада",
+        "employee": "Радослав Младенов",
+        "date": "2026-03-16",
+        "time": "09:00",
+        "amount": 20
+    }
+]

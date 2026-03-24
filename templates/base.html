@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+
+<meta charset="utf-8">
+<title>VAS Creative Salon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="/static/img/favicon.ico" rel="icon">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Playfair+Display:wght@500&family=Work+Sans&display=swap" rel="stylesheet">
+<link href="/static/css/booking.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+<link href="/static/lib/animate/animate.min.css" rel="stylesheet">
+<link href="/static/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+<link href="/static/css/bootstrap.min.css" rel="stylesheet">
+<link href="/static/css/style.css" rel="stylesheet">
+
+</head>
+
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="container-fluid bg-light sticky-top p-0">
+
+<nav class="navbar navbar-expand-lg navbar-light p-0">
+
+<a href="/" class="navbar-brand bg-primary py-4 px-5 me-0">
+<h1 class="mb-0">
+<i class="bi bi-scissors"></i>
+VAS Salon
+</h1>
+</a>
+
+<button type="button" class="navbar-toggler me-4"
+data-bs-toggle="collapse"
+data-bs-target="#navbarCollapse">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse p-3" id="navbarCollapse">
+
+<div class="navbar-nav mx-auto">
+
+<a href="/" class="nav-item nav-link">Начало</a>
+
+<a href="/services" class="nav-item nav-link">Услуги</a>
+
+<a href="/contacts" class="nav-item nav-link">Контакти</a>
+
+
+{% if request.session.get("user") %}
+
+{% set user = request.session.get("user") %}
+
+{% if user.get("role") == "admin" %}
+
+<a href="/admin" class="nav-item nav-link text-primary fw-bold">
+Админ
+</a>
+
+{% else %}
+
+<a href="/profile" class="nav-item nav-link">
+Профил
+</a>
+
+{% endif %}
+
+<a href="/logout" class="nav-item nav-link">
+Logout
+</a>
+
+{% else %}
+
+<a href="/login" class="nav-item nav-link">
+Вход
+</a>
+
+<a href="/register" class="nav-item nav-link">
+Регистрация
+</a>
+
+{% endif %}
+
+</div>
+
+<a class="btn btn-sm btn-primary" href="/book">
+Запази час
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+
+<!-- PAGE CONTENT -->
+
+{% block content %}
+
+{% endblock %}
+
+
+<!-- FOOTER -->
+
+<div class="container-fluid footer position-relative bg-dark text-white-50 py-5 mt-5">
+
+<div class="container py-5">
+
+<div class="row g-5">
+
+<div class="col-lg-6">
+
+<h1 class="text-primary mb-3">
+<i class="bi bi-scissors"></i>
+VAS Creative Salon
+</h1>
+
+<p>Професионален фризьорски салон.</p>
+
+<p>
+<i class="fa fa-map-marker-alt me-2"></i>
+София
+</p>
+
+<p>
+<i class="fa fa-phone-alt me-2"></i>
++359 888 84273
+</p>
+
+</div>
+
+<div class="col-lg-6">
+
+<h5 class="text-primary mb-3">
+Бързи връзки
+</h5>
+
+<a class="btn btn-link" href="/">Начало</a>
+
+<a class="btn btn-link" href="/services">Услуги</a>
+
+<a class="btn btn-link" href="/contacts">Контакти</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="/static/lib/wow/wow.min.js"></script>
+<script src="/static/lib/easing/easing.min.js"></script>
+<script src="/static/lib/waypoints/waypoints.min.js"></script>
+<script src="/static/lib/counterup/counterup.min.js"></script>
+<script src="/static/lib/owlcarousel/owl.carousel.min.js"></script>
+
+<script src="/static/js/main.js"></script>
+
+</body>
+</html>

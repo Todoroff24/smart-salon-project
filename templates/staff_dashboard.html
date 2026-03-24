@@ -1,0 +1,55 @@
+{% extends "admin_base.html" %}
+
+{% block content_admin %}
+
+<h2 class="mb-4">Моето табло</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+<div class="card p-3 shadow-sm">
+<h5>Днешни клиенти</h5>
+<h2>{{bookings|length}}</h2>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card p-3 shadow-sm">
+<h5>Оборот днес</h5>
+<h2>{{revenue_today}} €</h2>
+</div>
+</div>
+
+</div>
+
+<br>
+
+<div class="card p-3 shadow-sm">
+
+<h5>Днешни часове</h5>
+
+<table class="table">
+
+<tr>
+<th>Час</th>
+<th>Клиент</th>
+<th>Услуга</th>
+</tr>
+
+{% for b in bookings %}
+
+<tr>
+
+<td>{{b.time}}</td>
+<td>{{b.client}}</td>
+<td>{{b.service}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,531 @@
+{% extends "admin_base.html" %}
+
+{% block content_admin %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<h2>Админ панел</h2>
+
+<a href="/" class="btn btn-outline-secondary">
+<i class="bi bi-globe"></i> Към сайта
+</a>
+
+</div>
+
+
+<!-- FILTER -->
+
+<form method="get" action="/admin" class="mb-4">
+
+<div class="row g-2">
+
+<div class="col-md-3">
+
+<label>От дата</label>
+
+<input
+type="date"
+name="start"
+value="{{start}}"
+class="form-control"
+>
+
+</div>
+
+<div class="col-md-3">
+
+<label>До дата</label>
+
+<input
+type="date"
+name="end"
+value="{{end}}"
+class="form-control"
+>
+
+</div>
+
+<div class="col-md-2 d-flex align-items-end">
+
+<button class="btn btn-primary w-100">
+
+<i class="bi bi-funnel"></i> Филтрирай
+
+</button>
+
+</div>
+
+</div>
+
+</form>
+
+
+
+<!-- KPI -->
+
+<div class="row g-3 mb-4">
+
+<div class="col-md-3">
+
+<div class="card dashboard-card">
+
+<h6><i class="bi bi-cash-stack"></i> Приход</h6>
+
+<h3 class="text-success">{{income_month}}</h3>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="card dashboard-card">
+
+<h6><i class="bi bi-credit-card"></i> Разход</h6>
+
+<h3 class="text-danger">{{expense_month}}</h3>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="card dashboard-card">
+
+<h6><i class="bi bi-graph-up"></i> Печалба</h6>
+
+<h3 class="text-primary">{{profit}}</h3>
+
+</div>
+
+</div>
+
+
+<div class="col-md-3">
+
+<div class="card dashboard-card">
+
+<h6><i class="bi bi-scissors"></i> Най-печеливша услуга</h6>
+
+<h3>{{best_service}}</h3>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- TODAY STATS -->
+
+<div class="row g-3 mb-4">
+
+<div class="col-md-4">
+
+<div class="card dashboard-card">
+
+<h6><i class="bi bi-calendar-check"></i> Днешни часове</h6>
+
+<h3>{{bookings_today}}</h3>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card dashboard-card">
+
+<h6><i class="bi bi-person"></i> Следващ клиент</h6>
+
+<h4>{{next_client}}</h4>
+
+</div>
+
+</div>
+
+
+<div class="col-md-4">
+
+<div class="card dashboard-card">
+
+<h6><i class="bi bi-currency-euro"></i> Оборот днес</h6>
+
+<h3 class="text-success">{{revenue_today}}</h3>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<hr>
+
+
+
+<div class="row mb-4">
+
+<!-- REVENUE GRAPH -->
+
+<div class="col-md-8">
+
+<h5 class="mb-3">Приходи по дни</h5>
+
+<canvas id="dailyChart"></canvas>
+
+</div>
+
+
+
+<!-- SERVICE GRAPH -->
+
+<div class="col-md-4">
+
+<h5 class="mb-3">Услуги</h5>
+
+<canvas id="serviceChart"></canvas>
+
+</div>
+
+</div>
+
+
+
+<!-- LIVE CALENDAR + ACTIVITY -->
+
+<div class="row g-3 mb-4">
+
+<div class="col-md-6">
+
+<div class="card dashboard-card">
+
+<h5 class="mb-3">
+<i class="bi bi-clock"></i> Следващи часове
+</h5>
+
+<table class="table">
+
+<thead>
+
+<tr>
+<th>Клиент</th>
+<th>Услуга</th>
+<th>Час</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for b in bookings[:5] %}
+
+<tr>
+
+<td>{{b.client}}</td>
+
+<td>{{b.service}}</td>
+
+<td>{{b.time}}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+
+<div class="col-md-6">
+
+<div class="card dashboard-card">
+
+<h5 class="mb-3">
+<i class="bi bi-activity"></i> Activity Feed
+</h5>
+
+<ul class="activity-list">
+
+{% for b in bookings[:6] %}
+
+<li>
+
+<b>{{b.employee}}</b> обслужи
+
+<b>{{b.client}}</b>
+
+({{b.service}})
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<!-- AI INSIGHTS -->
+
+<div class="card dashboard-card mb-4">
+
+<h5 class="mb-3">
+
+<i class="bi bi-lightbulb"></i>
+
+Salon Insights
+
+</h5>
+
+<ul class="insights">
+
+<li>
+
+🔥 Най-печеливша услуга: <b>{{best_service}}</b>
+
+</li>
+
+<li>
+
+📅 Днес има <b>{{bookings_today}}</b> записани часа
+
+</li>
+
+<li>
+
+💰 Оборотът днес е <b>{{revenue_today}}</b>
+
+</li>
+
+<li>
+
+⭐ Най-натоварен служител: <b>{{next_client}}</b>
+
+</li>
+
+</ul>
+
+</div>
+
+
+
+<!-- LATEST BOOKINGS -->
+
+<div class="card dashboard-card">
+
+<h5 class="mb-3">
+
+<i class="bi bi-clock-history"></i>
+
+Последни записвания
+
+</h5>
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>Клиент</th>
+
+<th>Услуга</th>
+
+<th>Фризьор</th>
+
+<th>Дата</th>
+
+<th>Час</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for b in bookings[:10] %}
+
+<tr>
+
+<td>{{b.client}}</td>
+
+<td>{{b.service}}</td>
+
+<td>{{b.employee}}</td>
+
+<td>{{b.date}}</td>
+
+<td>{{b.time}}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+<script>
+
+const daily = {{daily_chart | safe}}
+
+new Chart(document.getElementById("dailyChart"),{
+
+type:"line",
+
+data:{
+
+labels:daily.labels,
+
+datasets:[{
+
+label:"Приход",
+
+data:daily.values,
+
+borderColor:"#c79a5f",
+
+backgroundColor:"rgba(199,154,95,0.2)",
+
+fill:true,
+
+tension:0.4
+
+}]
+
+}
+
+})
+
+
+
+const service = {{service_chart | safe}}
+
+new Chart(document.getElementById("serviceChart"),{
+
+type:"doughnut",
+
+data:{
+
+labels:service.labels,
+
+datasets:[{
+
+data:service.values,
+
+backgroundColor:[
+
+"#c79a5f",
+
+"#1cc88a",
+
+"#36b9cc",
+
+"#f6c23e",
+
+"#e74a3b"
+
+]
+
+}]
+
+},
+
+options:{
+
+plugins:{
+
+legend:{ position:"bottom" }
+
+}
+
+}
+
+})
+
+</script>
+
+
+
+<style>
+
+.dashboard-card{
+
+padding:20px;
+
+border-radius:12px;
+
+border:none;
+
+box-shadow:0 8px 20px rgba(0,0,0,0.06);
+
+border-left:4px solid #c79a5f;
+
+}
+
+
+
+.activity-list{
+
+list-style:none;
+
+padding-left:0;
+
+}
+
+.activity-list li{
+
+padding:8px 0;
+
+border-bottom:1px solid #eee;
+
+}
+
+
+
+.insights{
+
+list-style:none;
+
+padding-left:0;
+
+}
+
+.insights li{
+
+padding:6px 0;
+
+font-size:15px;
+
+}
+
+</style>
+
+
+
+{% endblock %}

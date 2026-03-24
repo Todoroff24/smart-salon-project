@@ -1,0 +1,57 @@
+/* ===== GLOBAL UI ===== */
+
+.card{
+background:white;
+border-radius:12px;
+padding:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+margin-bottom:20px;
+}
+
+.btn{
+background:#6366f1;
+color:white;
+padding:10px 16px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:14px;
+}
+
+.btn:hover{
+background:#4f46e5;
+}
+
+input, select{
+padding:10px;
+border-radius:8px;
+border:1px solid #ddd;
+font-size:14px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#fafafa;
+padding:12px;
+text-align:left;
+font-size:13px;
+}
+
+td{
+padding:12px;
+border-bottom:1px solid #eee;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}

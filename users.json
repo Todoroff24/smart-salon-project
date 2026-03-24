@@ -1,0 +1,33 @@
+[
+    {
+        "name": "Todorov",
+        "phone": "0876789896",
+        "email": "walentintodorow@gmail.com",
+        "password": "$2b$12$x0Pf7dimaRxZTLW9NRxml.luIogiKrPf4KLv.3Ej5DRxWRuzgGnru",
+        "role": "admin",
+        "points": 20
+    },
+    {
+        "name": "Северина Симеонова",
+        "phone": "0888844273",
+        "email": "severinasimeonova@icloud.com",
+        "password": "$2b$12$7EZUp4LRhjYCtKTIiUH26OuJTIDT2fQSla9oVdbHao0DayfWmD3sW",
+        "role": "admin"
+    },
+    {
+        "name": "Valentin Todorov",
+        "phone": "0876789896",
+        "email": "valentintodorov@icloud.com",
+        "password": "$2b$12$vfWV187EigxPnhAXzyFy8OzutCJrk05HLHDeYkHvCwZxuzI4rNvqi",
+        "role": "employee",
+        "points": 80
+    },
+    {
+        "name": "radko",
+        "phone": "0888554878",
+        "email": "radko@abv.bg",
+        "password": "$2b$12$UP/M419NovbAfn274T6XeeVFobLDX/o2kxZYCjByTZw1aQQo.DOSW",
+        "role": "client",
+        "points": 10
+    }
+]

@@ -1,0 +1,604 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if toast %}
+<div id="toast" class="toast-message">
+✔ {{ toast }}
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const toast = document.getElementById("toast");
+    if (toast) {
+        setTimeout(() => {
+            toast.style.opacity = "0";
+        }, 3000);
+    }
+});
+</script>
+{% endif %}
+
+
+<div class="container-fluid page-header py-5 mb-5 bg-light">
+<div class="container text-center">
+<h1 class="display-5">Моят профил</h1>
+</div>
+</div>
+
+{% set user = request.session.get("user") %}
+
+<div class="container pb-5">
+
+
+<!-- PROFILE CARD -->
+
+<div class="profile-card">
+
+<div class="profile-avatar">
+{% if user.avatar %}
+<img src="/{{user.avatar}}">
+{% else %}
+👤
+{% endif %}
+</div>
+
+<div class="profile-info">
+
+<h4>{{user.name}}</h4>
+
+<p class="profile-email">{{user.email}}</p>
+
+<p class="profile-points">
+⭐ Точки: {{user.points or 0}}
+</p>
+
+<form action="/upload-avatar" method="post" enctype="multipart/form-data">
+<input type="file" name="avatar">
+<button type="submit" class="upload-btn">Качи снимка</button>
+</form>
+
+</div>
+</div>
+
+
+
+<!-- STAFF PANEL -->
+
+{% if employee and employee.permissions %}
+
+<div class="staff-card">
+
+<div class="staff-icon">
+💼
+</div>
+
+<div>
+
+<h4>Административен достъп</h4>
+
+<p>Имате достъп до служителския панел.</p>
+
+<a href="/staff" class="staff-btn">
+Отвори контролен панел
+</a>
+
+</div>
+
+</div>
+
+{% endif %}
+
+
+
+<!-- TABS -->
+
+<div class="profile-tabs">
+
+<button onclick="openTab(event,'appointments')" class="tab-btn active">
+Моите часове
+</button>
+
+<button onclick="openTab(event,'history')" class="tab-btn">
+История
+</button>
+
+<button onclick="openTab(event,'profile')" class="tab-btn">
+Лични данни
+</button>
+
+</div>
+
+
+
+<!-- APPOINTMENTS -->
+
+<div id="appointments" class="tab-content active">
+
+<h4 class="section-title">Предстоящи часове</h4>
+
+{% if bookings %}
+
+<div class="appointments-grid">
+
+{% for b in bookings %}
+
+<div class="appointment-card">
+
+<div class="appointment-date">
+📅 {{b.date}}
+</div>
+
+<div class="appointment-time">
+⏰ {{b.time}}
+</div>
+
+<div class="appointment-service">
+{{b.service}}
+</div>
+
+<div class="appointment-employee">
+{{b.employee}}
+</div>
+
+<form method="post" action="/cancel-booking">
+<input type="hidden" name="date" value="{{b.date}}">
+<input type="hidden" name="time" value="{{b.time}}">
+<button class="cancel-btn">Отмени час</button>
+</form>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<p>Нямате записани часове.</p>
+
+{% endif %}
+
+</div>
+
+
+
+<!-- HISTORY -->
+
+<div id="history" class="tab-content">
+
+<h4 class="section-title">История</h4>
+<p>Тук ще се показват миналите посещения.</p>
+
+</div>
+
+
+
+<!-- PROFILE INFO -->
+
+<div id="profile" class="tab-content">
+
+<h4 class="section-title">Лични данни</h4>
+
+<div class="profile-details">
+
+<div class="detail-row">
+<span>Име</span>
+<strong>{{user.name}}</strong>
+</div>
+
+<div class="detail-row">
+<span>Email</span>
+<strong>{{user.email}}</strong>
+</div>
+
+<div class="detail-row">
+<span>Телефон</span>
+<strong>{{user.phone}}</strong>
+</div>
+
+</div>
+
+<button onclick="toggleEdit()" class="edit-btn">
+Редактирай
+</button>
+
+<form id="editForm" action="/update-profile" method="post" style="display:none">
+
+<div class="edit-grid">
+
+<div class="edit-field">
+<label>Име</label>
+<input name="name" value="{{user.name}}" required>
+</div>
+
+<div class="edit-field">
+<label>Телефон</label>
+<input name="phone" value="{{user.phone}}" required>
+</div>
+
+</div>
+
+<button class="save-btn">
+Запази
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function openTab(event, tab){
+
+document.querySelectorAll(".tab-content")
+.forEach(t => t.classList.remove("active"))
+
+document.querySelectorAll(".tab-btn")
+.forEach(t => t.classList.remove("active"))
+
+document.getElementById(tab).classList.add("active")
+
+event.target.classList.add("active")
+
+}
+
+function toggleEdit(){
+
+let form = document.getElementById("editForm")
+
+if(form.style.display === "none"){
+form.style.display = "block"
+}else{
+form.style.display = "none"
+}
+
+}
+
+</script>
+
+
+
+<style>
+
+/* TOAST */
+
+.toast-message{
+
+position:fixed;
+top:90px;
+right:30px;
+
+background:#1c1c1c;
+color:#fff;
+
+padding:14px 20px;
+
+border-radius:8px;
+
+border-left:4px solid #c79a5f;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+
+z-index:999;
+
+transition:opacity .5s;
+
+}
+
+
+
+/* PROFILE CARD */
+
+.profile-card{
+
+display:flex;
+align-items:center;
+gap:25px;
+
+background:#fff;
+
+padding:25px;
+
+border-radius:10px;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+
+margin-bottom:30px;
+
+}
+
+.profile-avatar{
+
+width:80px;
+height:80px;
+
+background:#c79a5f;
+color:#fff;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+font-size:34px;
+
+border-radius:50%;
+overflow:hidden;
+
+}
+
+.profile-avatar img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.profile-email{
+color:#777;
+}
+
+.profile-points{
+color:#c79a5f;
+font-weight:600;
+}
+
+.upload-btn{
+
+margin-top:6px;
+
+background:#c79a5f;
+color:#fff;
+
+border:none;
+
+padding:6px 14px;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+
+
+/* STAFF CARD */
+
+.staff-card{
+
+display:flex;
+align-items:center;
+gap:20px;
+
+background:#1c1c1c;
+
+color:#fff;
+
+padding:25px;
+
+border-radius:10px;
+
+border-left:4px solid #c79a5f;
+
+margin-bottom:30px;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+
+}
+
+.staff-card p{
+color:#ddd;
+}
+
+.staff-icon{
+font-size:30px;
+color:#c79a5f;
+}
+
+.staff-btn{
+
+display:inline-block;
+
+margin-top:8px;
+
+background:#c79a5f;
+color:#fff;
+
+padding:8px 16px;
+
+border-radius:6px;
+
+text-decoration:none;
+
+}
+
+
+
+/* TABS */
+
+.profile-tabs{
+
+display:flex;
+gap:10px;
+
+margin-bottom:20px;
+
+}
+
+.tab-btn{
+
+border:none;
+
+padding:10px 18px;
+
+border-radius:6px;
+
+background:#eee;
+
+cursor:pointer;
+
+}
+
+.tab-btn.active{
+
+background:#c79a5f;
+color:#fff;
+
+}
+
+.tab-content{
+display:none;
+}
+
+.tab-content.active{
+display:block;
+}
+
+
+
+/* APPOINTMENTS */
+
+.appointments-grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+
+gap:15px;
+
+}
+
+.appointment-card{
+
+background:#fff;
+
+padding:18px;
+
+border-radius:10px;
+
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+
+}
+
+.appointment-date{
+font-weight:600;
+}
+
+.cancel-btn{
+
+margin-top:10px;
+
+background:#ff4d4d;
+
+border:none;
+
+color:#fff;
+
+padding:7px 14px;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+
+
+/* PROFILE DETAILS */
+
+.profile-details{
+
+background:#fff;
+
+padding:20px;
+
+border-radius:10px;
+
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+
+}
+
+.detail-row{
+
+display:flex;
+justify-content:space-between;
+
+padding:10px 0;
+
+border-bottom:1px solid #eee;
+
+}
+
+
+
+/* EDIT PROFILE */
+
+.edit-btn{
+
+margin-top:15px;
+
+background:#c79a5f;
+color:#fff;
+
+border:none;
+
+padding:8px 18px;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+.edit-grid{
+
+display:grid;
+
+grid-template-columns:1fr 1fr;
+
+gap:15px;
+
+margin-top:15px;
+
+}
+
+.edit-field{
+
+display:flex;
+flex-direction:column;
+
+}
+
+.edit-field input{
+
+padding:8px;
+
+border-radius:6px;
+
+border:1px solid #ddd;
+
+}
+
+.save-btn{
+
+margin-top:15px;
+
+background:#1c1c1c;
+color:#fff;
+
+border:none;
+
+padding:8px 20px;
+
+border-radius:6px;
+
+cursor:pointer;
+
+}
+
+</style>
+
+{% endblock %}

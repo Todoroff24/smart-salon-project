@@ -1,0 +1,224 @@
+{% extends "admin_base.html" %}
+
+{% block content_admin %}
+
+<h2>Календар на записаните часове</h2>
+
+{% if employees and employees|length > 0 %}
+
+<label>Служител</label>
+
+<select id="employee">
+
+<option value="">Всички</option>
+
+{% for e in employees %}
+<option value="{{e.name}}">
+{{e.name}}
+</option>
+{% endfor %}
+
+</select>
+
+<br><br>
+
+{% endif %}
+
+<div id="calendar"></div>
+
+<div id="eventTooltip" class="calendar-tooltip"></div>
+
+
+{% if request.session.get("user").get("role") == "admin" %}
+
+<h3 style="margin-top:40px;">Оборот по служител</h3>
+
+<div id="employeeRevenue"></div>
+
+{% endif %}
+
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+
+<style>
+
+#calendar{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 20px rgba(0,0,0,0.08);
+}
+
+.calendar-tooltip{
+position:absolute;
+background:white;
+padding:12px 16px;
+border-radius:8px;
+box-shadow:0 8px 25px rgba(0,0,0,0.2);
+font-size:14px;
+display:none;
+z-index:1000;
+line-height:1.6;
+pointer-events:none;
+}
+
+#employeeRevenue{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 20px rgba(0,0,0,0.08);
+margin-top:20px;
+}
+
+.revenue-row{
+display:flex;
+justify-content:space-between;
+padding:10px 0;
+border-bottom:1px solid #eee;
+}
+
+</style>
+
+
+<script>
+
+let calendar
+
+document.addEventListener('DOMContentLoaded', function() {
+
+let calendarEl = document.getElementById('calendar')
+let employeeSelect = document.getElementById("employee")
+let tooltip = document.getElementById("eventTooltip")
+
+calendar = new FullCalendar.Calendar(calendarEl, {
+
+initialView:'timeGridWeek',
+
+slotDuration:"00:30:00",
+
+slotMinTime:"09:00:00",
+slotMaxTime:"18:00:00",
+
+height:650,
+
+locale:"bg",
+
+headerToolbar:{
+left:'prev,next today',
+center:'title',
+right:'timeGridWeek,timeGridDay'
+},
+
+events:function(fetchInfo, successCallback){
+
+let emp = ""
+
+if(employeeSelect){
+emp = employeeSelect.value
+}
+
+fetch("/api/admin-bookings")
+.then(r=>r.json())
+.then(data=>{
+
+if(emp){
+data = data.filter(e=>e.extendedProps.employee === emp)
+}
+
+successCallback(data)
+
+})
+
+},
+
+
+eventMouseEnter: function(info){
+
+let client = info.event.extendedProps.client || "Клиент"
+let phone = info.event.extendedProps.phone || "-"
+let service = info.event.extendedProps.service || "-"
+let employee = info.event.extendedProps.employee || "-"
+
+tooltip.innerHTML = `
+<strong>${client}</strong><br>
+📞 ${phone}<br>
+✂ ${service}<br>
+👨‍💼 ${employee}
+`
+
+tooltip.style.display = "block"
+
+let move = function(e){
+
+tooltip.style.top = (e.pageY + 15) + "px"
+tooltip.style.left = (e.pageX + 15) + "px"
+
+}
+
+document.addEventListener("mousemove", move)
+
+info.el.addEventListener("mouseleave", function(){
+
+tooltip.style.display = "none"
+
+document.removeEventListener("mousemove", move)
+
+})
+
+}
+
+})
+
+calendar.render()
+
+if(employeeSelect){
+
+employeeSelect.addEventListener("change",function(){
+calendar.refetchEvents()
+})
+
+}
+
+loadRevenue()
+
+})
+
+
+function loadRevenue(){
+
+fetch("/api/employee-revenue")
+
+.then(r=>r.json())
+
+.then(data=>{
+
+let container = document.getElementById("employeeRevenue")
+
+if(!container) return
+
+container.innerHTML=""
+
+data.forEach(e=>{
+
+let row = document.createElement("div")
+
+row.className="revenue-row"
+
+row.innerHTML = `
+<span>${e.employee}</span>
+<strong>${e.revenue}</strong>
+`
+
+container.appendChild(row)
+
+})
+
+})
+
+}
+
+</script>
+
+{% endblock %}

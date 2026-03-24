@@ -1,0 +1,21 @@
+[
+    {
+        "name": "Симона Колева",
+        "role": "Фризьор",
+        "status": "active",
+        "active": true
+    },
+    {
+        "name": "Радослав Младенов",
+        "role": "Барбър",
+        "status": "active",
+        "active": true
+    },
+    {
+        "name": "Северина Симеонова",
+        "user_email": "severinasimeonova@icloud.com",
+        "role": "Фризьор",
+        "status": "active",
+        "active": true
+    }
+]

@@ -1,0 +1,29 @@
+{% extends "admin_base.html" %}
+
+{% block content_admin %}
+
+
+
+<h2>Клиенти</h2>
+
+<table class="table">
+
+<tr>
+<th>Име</th>
+<th>Телефон</th>
+<th>Посещения</th>
+</tr>
+
+{% for c in clients %}
+
+<tr>
+<td>{{ c.name }}</td>
+<td>{{ c.phone }}</td>
+<td>{{ c.visits }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
